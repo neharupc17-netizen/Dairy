@@ -1,13 +1,13 @@
 {
  "name": "ইশরার ডায়েরি",
  "short_name": "ইশরার ডায়েরি",
- "description": "বাচ্চাদের ডায়েরি",
+ "description": "ইশরার প্রতিদিনের গল্প, ছবি ও স্মৃতি যত্ন করে রাখার ব্যক্তিগত ডায়েরি",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#fff8ec",
- "theme_color": "#ff7a59",
+ "background_color": "#f6f4fb",
+ "theme_color": "#7057d9",
  "lang": "bn",
  "icons": [
   {

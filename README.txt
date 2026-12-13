@@ -1,9 +1,22 @@
-ইশরার ডায়েরি - phone e app hisabe install korar niyom
-====================================================
-1. github.com e login kore New repository baniye nao (Public). Naam: diary
-2. "uploading an existing file" chapo. Zip unzip kore SOB file (index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png) ekshathe upload koro. Commit changes chapo.
-3. Settings -> Pages -> Source: "Deploy from a branch" -> Branch: main, folder: /(root) -> Save
-4. 1-2 minute por link pabe: https://TOMAR-USERNAME.github.io/diary/
-5. Android Chrome: link khule menu -> "Install app". iPhone Safari: Share -> "Add to Home Screen".
+ইশরার ডায়েরি — উন্নত সংস্করণ
+================================
 
-Mone rakho: lekha gulo phone er browser e save hoy. Mashe ekbar app er "ব্যাকআপ নাও" diye backup file Drive/iCloud e rekhe dio.
+GitHub Pages-এ প্রকাশ
+1. ZIP ফাইলটি Extract করো।
+2. GitHub repository-র root folder-এ সব ফাইল upload/replace করো।
+3. Settings → Pages → Deploy from a branch → main → /(root) → Save।
+4. প্রকাশিত link Android Chrome-এ খুলে menu → Install app চাপো।
+
+নতুন সুবিধা
+- নতুন Dashboard, দৈনিক greeting ও ব্যবহার-পরিসংখ্যান
+- Light/Dark theme toggle
+- সব স্মৃতি একসাথে দেখা, mood filter, লেখা খোঁজা ও প্রিয় স্মৃতি
+- বড় স্ক্রিন ও মোবাইলের জন্য responsive layout
+- ছবি, ভিডিও ও আঁকা সংরক্ষণ; পুরোনো IndexedDB database একই রাখা হয়েছে
+- Backup/Restore এবং offline service worker cache
+
+গুরুত্বপূর্ণ ডেটা নোট
+- আগের সংস্করণের IndexedDB database-এর নাম ও store অপরিবর্তিত রাখা হয়েছে, তাই একই browser ও একই origin-এ আগের এন্ট্রি থাকার কথা।
+- Browser data clear করলে বা app-এর site data মুছে ফেললে লোকাল ডায়েরি হারাতে পারে। নিয়মিত Backup নিয়ে Google Drive/iCloud-এ রাখবে।
+- ফোন বদলালে বা browser বদলালে JSON Backup Restore করতে হবে।
+- GitHub Pages-এ upload করার আগে নিজের repository-র পুরোনো ফাইলগুলোর backup রেখে দাও।
