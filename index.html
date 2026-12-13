@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>ইশরার ডায়েরি</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff7a59">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ইশরার ডায়েরি">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff8ec;--card:#fff;--ink:#3a2f4a;--mut:#7a6f88;--acc:#ff7a59;--acc2:#7c5cff;--line:#f0e2c8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a26;--card:#2a2536;--ink:#f3eefc;--mut:#b2a8c4;--acc:#ff8f70;--acc2:#a28bff;--line:#3d3650;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1a26;--card:#2a2536;--ink:#f3eefc;--mut:#b2a8c4;--acc:#ff8f70;--acc2:#a28bff;--line:#3d3650;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:700px;margin:0 auto;padding:16px}
+h1{margin:4px 0 2px;font-size:28px}
+h2,summary{font-size:18px;font-weight:700;margin:0 0 10px;color:var(--acc2)}
+.sub{color:var(--mut);margin:0 0 12px;font-size:14px}
+.card{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:14px;margin-bottom:16px}
+details.card>summary{cursor:pointer;margin:0}
+details.card[open]>summary{margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:flex-end}
+.row>*{flex:1;min-width:90px}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:2px}
+select,input[type=text],textarea{width:100%;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+select:disabled{opacity:.5}
+textarea{min-height:90px;resize:vertical}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:11px 16px;background:var(--acc);color:#fff;cursor:pointer;text-align:center}
+.ghost{background:transparent;color:var(--mut);border:2px solid var(--line);padding:8px 12px;font-size:14px;font-weight:600}
+.btn.ghost{display:block;margin:0}
+.msg{color:var(--acc);font-size:14px;min-height:20px;margin:6px 0 0}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.th{position:relative;width:72px;height:72px}
+.th img,.th video{width:100%;height:100%;object-fit:cover;border-radius:10px;background:#000}
+.th button{position:absolute;top:-6px;right:-6px;padding:0;width:22px;height:22px;border-radius:50%;font-size:11px;background:#444}
+.dd{border:2px solid var(--line);border-radius:16px;margin:10px 0;padding:2px 12px;background:var(--card)}
+.dd summary{padding:12px 0;margin:0;cursor:pointer}
+.dd .card{border-style:solid;margin-bottom:12px}
+.entry input,.entry textarea{margin-bottom:8px}
+.entry h3{margin:0 0 4px}
+.entry p{margin:0 0 8px;white-space:pre-wrap}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:8px}
+.media img,.media video{width:100%;border-radius:12px;max-height:280px;object-fit:cover;background:#000}
+.media video{grid-column:1/-1;object-fit:contain}
+#oty button{display:block;width:100%;text-align:left;margin-bottom:6px}
+.empty{text-align:center;color:var(--mut);padding:24px}
+.ov{position:fixed;inset:0;z-index:9;background:#000c;display:flex;align-items:center;justify-content:center;padding:12px}
+.pad{background:var(--card);border-radius:18px;padding:12px;width:100%;max-width:420px;max-height:100%;overflow:auto}
+.pad canvas{width:100%;aspect-ratio:1;border-radius:12px;border:2px solid var(--line);touch-action:none;background:#fff}
+.pad .row{margin:8px 0 0}
+.sq{flex:0 0 34px;min-width:0;height:34px;padding:0;border-radius:50%;border:2px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📒 ইশরার ডায়েরি</h1>
+  <p class="sub" id="stats"></p>
+  <div class="card" id="oty" hidden></div>
+
+  <details class="card" id="newc" open>
+    <summary>✏️ নতুন পাতা লেখো</summary>
+    <div class="row">
+      <div><label>তারিখ</label><select id="fd"></select></div>
+      <div><label>মাস</label><select id="fm"></select></div>
+      <div><label>বছর</label><select id="fy"></select></div>
+    </div>
+    <div class="row">
+      <div style="flex:3"><label>শিরোনাম (না লিখলেও চলবে)</label><input type="text" id="ft"></div>
+      <div style="flex:1"><label>মন কেমন?</label><select id="fmood"><option value="">—</option><option>😊</option><option>🤩</option><option>😍</option><option>😢</option><option>😡</option><option>😴</option></select></div>
+    </div>
+    <textarea id="fx" placeholder="আজকের কথা লেখো..."></textarea>
+    <div class="row" style="margin-top:10px">
+      <label class="btn ghost">🖼️ ছবি<input type="file" id="fi" accept="image/*" multiple hidden></label>
+      <label class="btn ghost">🎬 ভিডিও<input type="file" id="fv" accept="video/*" multiple hidden></label>
+      <button class="ghost" id="dr">🎨 আঁকো</button>
+    </div>
+    <div class="thumbs" id="att"></div>
+    <p class="sub" style="margin:0 0 8px">শুধু ছবি, ভিডিও বা আঁকা দিলেও সেভ হবে।</p>
+    <button id="save">সেভ করো</button>
+    <p class="msg" id="msg"></p>
+  </details>
+
+  <div class="card">
+    <h2>🔎 স্মৃতি খোঁজো</h2>
+    <div class="row">
+      <div><label>১. বছর</label><select id="qy"></select></div>
+      <div><label>২. মাস</label><select id="qm"></select></div>
+      <div><label>৩. তারিখ</label><select id="qd"></select></div>
+    </div>
+    <div class="row"><div style="flex:3"><input type="text" id="qs" placeholder="🔍 লেখা খুঁজো..."></div><button id="qf" class="ghost">⭐ প্রিয়</button></div>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="card">
+    <h2>💾 ব্যাকআপ</h2>
+    <p class="sub">মাসে একবার ব্যাকআপ নিয়ে Google Drive/iCloud-এ রেখে দাও। ফোন বদলালে রিস্টোর করলেই সব ফিরে পাবে।</p>
+    <div class="row"><button id="bk">⬇️ ব্যাকআপ নাও</button><button id="rs" class="ghost">⬆️ রিস্টোর করো</button></div>
+    <input type="file" id="rf" accept=".json,application/json" hidden>
+    <p class="msg" id="bmsg"></p>
+    <p class="sub" id="pst" style="margin:0"></p>
+  </div>
+</div>
+
+<script>
+const MONTHS=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const bn=n=>Number(n).toLocaleString('bn-BD',{useGrouping:false});
+const $=id=>document.getElementById(id);
+let entries=[],db=null,att=[],favOnly=false,editId=0;const openK=new Set();
+
+/* ---------- storage ---------- */
+const openDB=()=>new Promise(r=>{try{const q=indexedDB.open('ishar-diary',1);q.onupgradeneeded=()=>q.result.createObjectStore('e',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const dbAll=()=>new Promise(r=>{if(!db)return r([]);try{const q=db.transaction('e').objectStore('e').getAll();q.onsuccess=()=>r(q.result);q.onerror=()=>r([])}catch(e){r([])}});
+const dbPut=x=>new Promise(r=>{if(!db)return r(false);try{const t=db.transaction('e','readwrite');t.objectStore('e').put(x);t.oncomplete=()=>r(true);t.onerror=()=>r(false)}catch(e){r(false)}});
+const dbDel=id=>{try{db&&db.transaction('e','readwrite').objectStore('e').delete(id)}catch(e){}};
+
+/* ---------- form ---------- */
+const fill=(s,a,ph)=>{s.innerHTML=(ph?`<option value="">${ph}</option>`:'')+a.map(i=>`<option value="${i[0]}">${i[1]}</option>`).join('')};
+const now=new Date(),cy=now.getFullYear();
+fill($('fd'),[...Array(31)].map((_,i)=>[i+1,bn(i+1)]));
+fill($('fm'),MONTHS.map((m,i)=>[i+1,m]));
+fill($('fy'),Array.from({length:14},(_,i)=>[cy+1-i,bn(cy+1-i)]));
+const resetDate=()=>{$('fd').value=now.getDate();$('fm').value=now.getMonth()+1;$('fy').value=cy};resetDate();
+const msg=t=>{$('msg').textContent=t},bm=t=>{$('bmsg').textContent=t};
+
+function thumb(f,rm){const w=document.createElement('div');w.className='th';
+  const m=document.createElement(f.type.startsWith('video/')?'video':'img');m.src=URL.createObjectURL(f);w.appendChild(m);
+  const b=document.createElement('button');b.textContent='✖';b.onclick=rm;w.appendChild(b);return w}
+function showAtt(){const t=$('att');t.innerHTML='';att.forEach((f,i)=>t.appendChild(thumb(f,()=>{att.splice(i,1);showAtt()})))}
+$('fi').onchange=$('fv').onchange=e=>{att.push(...e.target.files);e.target.value='';showAtt()};
+
+/* ---------- drawing pad ---------- */
+const COL=['#222222','#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#ffffff'];
+$('dr').onclick=()=>{
+  const o=document.createElement('div');o.className='ov';
+  o.innerHTML='<div class="pad"><canvas width="640" height="640"></canvas><div class="row sw"></div><div class="row"><input type="range" min="2" max="40" value="8" id="bs"><button class="ghost" id="du">↩️ আগের</button><button class="ghost" id="dc">🧹 মোছো</button></div><p class="sub" style="margin:6px 0 0">সাদা রং = রবার</p><div class="row"><button id="dd">✅ হয়েছে</button><button class="ghost" id="dx">বাতিল</button></div></div>';
+  document.body.appendChild(o);
+  const q=x=>o.querySelector(x),cv=q('canvas'),g=cv.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,640,640);g.lineCap=g.lineJoin='round';
+  let col=COL[0],down=false;const hist=[g.getImageData(0,0,640,640)];
+  COL.forEach(c=>{const b=document.createElement('button');b.className='sq';b.style.background=c;b.onclick=()=>col=c;q('.sw').appendChild(b)});
+  const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*640/r.width,(e.clientY-r.top)*640/r.height]};
+  cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);g.strokeStyle=col;g.lineWidth=+q('#bs').value;g.beginPath();g.moveTo(x,y);g.lineTo(x+.1,y);g.stroke()};
+  cv.onpointermove=e=>{if(!down)return;const[x,y]=pt(e);g.lineTo(x,y);g.stroke()};
+  cv.onpointerup=cv.onpointercancel=()=>{if(!down)return;down=false;hist.push(g.getImageData(0,0,640,640));if(hist.length>15)hist.shift()};
+  q('#du').onclick=()=>{if(hist.length>1){hist.pop();g.putImageData(hist[hist.length-1],0,0)}};
+  q('#dc').onclick=()=>{g.fillStyle='#fff';g.fillRect(0,0,640,640);hist.push(g.getImageData(0,0,640,640))};
+  q('#dx').onclick=()=>o.remove();
+  q('#dd').onclick=()=>cv.toBlob(b=>{att.push(new File([b],'drawing.png',{type:'image/png'}));showAtt();o.remove()},'image/png');
+};
+
+/* ---------- save ---------- */
+$('save').onclick=async()=>{
+  const d=+$('fd').value,m=+$('fm').value,y=+$('fy').value;
+  if(new Date(y,m-1,d).getMonth()!==m-1)return msg('এই তারিখটা ঠিক নেই, আবার দেখো।');
+  const title=$('ft').value.trim(),text=$('fx').value.trim();
+  if(!title&&!text&&!att.length)return msg('কিছু লেখো, অথবা ছবি/ভিডিও/আঁকা দাও।');
+  const e={id:Date.now(),d,m,y,title,text,mood:$('fmood').value,fav:false,files:att};
+  const ok=await dbPut(e);entries.push(e);att=[];showAtt();
+  $('ft').value='';$('fx').value='';$('fmood').value='';
+  msg(ok?'সেভ হয়েছে! 🎉':'⚠️ এই ব্রাউজারে সেভ করা গেল না — পেজ বন্ধ করলে হারিয়ে যাবে।');
+  chain(String(y),String(m),String(d));render();lockStorage();
+};
+
+/* ---------- chain dropdown: year > month > date ---------- */
+function chain(Y,M,D){
+  const y=Y!==undefined?Y:$('qy').value,m=M!==undefined?M:$('qm').value,d=D!==undefined?D:$('qd').value;
+  const U=a=>[...new Set(a)].sort((a,b)=>a-b);
+  const ys=U(entries.map(e=>e.y)).reverse(),ms=U(entries.filter(e=>e.y==y).map(e=>e.m)),ds=U(entries.filter(e=>e.y==y&&e.m==m).map(e=>e.d));
+  fill($('qy'),ys.map(v=>[v,bn(v)]),'বছর বেছে নাও');fill($('qm'),ms.map(v=>[v,MONTHS[v-1]]),'মাস বেছে নাও');fill($('qd'),ds.map(v=>[v,bn(v)]),'তারিখ বেছে নাও');
+  $('qy').value=ys.includes(+y)?y:'';
+  $('qm').value=($('qy').value&&ms.includes(+m))?m:'';
+  $('qd').value=($('qm').value&&ds.includes(+d))?d:'';
+  $('qm').disabled=!$('qy').value;$('qd').disabled=!$('qm').value;
+}
+$('qy').onchange=()=>{$('qm').value='';$('qd').value='';render()};
+$('qm').onchange=()=>{$('qd').value='';render()};
+$('qd').onchange=()=>render();
+$('qs').oninput=()=>render();
+$('qf').onclick=()=>{favOnly=!favOnly;$('qf').textContent=favOnly?'⭐ শুধু প্রিয়':'⭐ প্রিয়';render()};
+
+/* ---------- stats & on-this-day ---------- */
+function stats(){
+  let im=0,vi=0,dr=0;entries.forEach(e=>(e.files||[]).forEach(f=>f.type.startsWith('video/')?vi++:f.name==='drawing.png'?dr++:im++));
+  const S=new Set(entries.map(e=>e.y+'-'+e.m+'-'+e.d)),k=x=>x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate();
+  let st=0,t=new Date();if(!S.has(k(t)))t.setDate(t.getDate()-1);while(S.has(k(t))){st++;t.setDate(t.getDate()-1)}
+  $('stats').textContent=`📊 ${bn(entries.length)}টা পাতা · ${bn(im)} ছবি · ${bn(vi)} ভিডিও · ${bn(dr)} আঁকা · 🔥 ${bn(st)} দিন টানা`;
+  const a=entries.filter(e=>e.d==now.getDate()&&e.m==now.getMonth()+1&&e.y<cy).sort((a,b)=>b.y-a.y),b=$('oty');
+  b.hidden=!a.length;if(!a.length)return;b.innerHTML='<h2>🕰️ আজকের দিনে আগে...</h2>';
+  a.forEach(e=>{const x=document.createElement('button');x.className='ghost';
+    x.textContent=`${bn(e.y)} সালে: ${e.mood||''} ${(e.title||e.text||'📷').slice(0,30)}`;
+    x.onclick=()=>{chain(String(e.y),String(e.m),String(e.d));render();$('list').scrollIntoView({behavior:'smooth'})};b.appendChild(x)});
+}
+
+/* ---------- render ---------- */
+function render(){
+  chain();stats();
+  const d=$('qd').value,m=$('qm').value,y=$('qy').value,q=$('qs').value.trim().toLowerCase();
+  const box=$('list');box.innerHTML='';
+  if(!d&&!q&&!favOnly){box.innerHTML=entries.length?'<div class="empty">👆 বছর → মাস → তারিখ বেছে নাও, তখন সেই দিনের লেখা, ছবি আর ভিডিও দেখাবে</div>':'<div class="empty">এখনো কোনো পাতা নেই 🌈 ওপরে নতুন পাতা লেখো</div>';return}
+  const list=entries.filter(e=>(q||((!d||e.d==d)&&(!m||e.m==m)&&(!y||e.y==y)))&&(!favOnly||e.fav)&&(!q||((e.title||'')+' '+(e.text||'')).toLowerCase().includes(q)))
+    .sort((a,b)=>(b.y-a.y)||(b.m-a.m)||(b.d-a.d)||(b.id-a.id));
+  if(!list.length){box.innerHTML='<div class="empty">কিছু পাওয়া যায়নি 🔍</div>';return}
+  const cnt={},one=!!(d||q||favOnly);list.forEach(e=>{const k=`${e.y}-${e.m}-${e.d}`;cnt[k]=(cnt[k]||0)+1});
+  let last='',host=box;
+  list.forEach(e=>{
+    const key=`${e.y}-${e.m}-${e.d}`;
+    if(key!==last){last=key;const dt=document.createElement('details');dt.className='dd';
+      const sm=document.createElement('summary');sm.textContent=`📅 ${bn(e.d)} ${MONTHS[e.m-1]} ${bn(e.y)} (${bn(cnt[key])}টা)`;dt.appendChild(sm);
+      dt.open=one||openK.has(key);dt.ontoggle=()=>{dt.open?openK.add(key):openK.delete(key)};box.appendChild(dt);host=dt}
+    const c=document.createElement('div');c.className='card entry';
+    if(e.id===editId){
+      c.innerHTML='<input type="text" class="et" placeholder="শিরোনাম"><textarea class="ex"></textarea><div class="thumbs ed"></div><div class="row"><button class="es">সেভ</button><button class="ghost ec">বাতিল</button></div>';
+      const Q=x=>c.querySelector(x);Q('.et').value=e.title||'';Q('.ex').value=e.text||'';
+      const fl=[...(e.files||[])],sh=()=>{Q('.ed').innerHTML='';fl.forEach((f,i)=>Q('.ed').appendChild(thumb(f,()=>{fl.splice(i,1);sh()})))};sh();
+      Q('.es').onclick=async()=>{const t=Q('.et').value.trim(),x=Q('.ex').value.trim();if(!t&&!x&&!fl.length)return;e.title=t;e.text=x;e.files=fl;await dbPut(e);editId=0;render()};
+      Q('.ec').onclick=()=>{editId=0;render()};host.appendChild(c);return}
+    const h=document.createElement('h3');h.textContent=`${e.mood||''} ${e.title||''}`.trim();if(h.textContent)c.appendChild(h);
+    if(e.text){const p=document.createElement('p');p.textContent=e.text;c.appendChild(p)}
+    if(e.files&&e.files.length){
+      const g=document.createElement('div');g.className='media';
+      e.files.forEach(f=>{const u=URL.createObjectURL(f);let el;
+        if(f.type.startsWith('video/')){el=document.createElement('video');el.controls=true;el.preload='metadata';el.playsInline=true}
+        else{el=document.createElement('img');el.alt='ছবি';el.onclick=()=>zoom(u)}
+        el.src=u;g.appendChild(el)});
+      c.appendChild(g);
+    }
+    const r=document.createElement('div');r.className='row';
+    const mk=(t,f)=>{const b=document.createElement('button');b.className='ghost';b.textContent=t;b.onclick=()=>f(b);r.appendChild(b)};
+    mk(e.fav?'⭐ প্রিয়':'☆ প্রিয়',()=>{e.fav=!e.fav;dbPut(e);render()});
+    mk('✏️ এডিট',()=>{editId=e.id;render()});
+    mk('🗑️ মুছো',b=>{if(b.dataset.s){dbDel(e.id);entries=entries.filter(x=>x.id!==e.id);render()}else{b.dataset.s=1;b.textContent='আবার চাপলে মুছবে'}});
+    c.appendChild(r);host.appendChild(c);
+  });
+}
+function zoom(u){const o=document.createElement('div');o.className='ov';o.innerHTML='<img src="'+u+'" style="max-width:100%;max-height:100%">';o.onclick=()=>o.remove();document.body.appendChild(o)}
+
+/* ---------- backup / restore ---------- */
+const b64of=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(f)});
+const blobOf=(b,type)=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type})};
+async function saveFile(name,blob){
+  try{if(window.claude&&claude.use){const dl=await claude.use('downloads');if(dl){await dl.save({filename:name,data:blob});return 1}}}
+  catch(e){if(e&&e.code==='declined')return 0}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return 1}
+$('bk').onclick=async()=>{
+  if(!entries.length)return bm('ব্যাকআপ নেওয়ার মতো কোনো পাতা নেই।');
+  bm('ব্যাকআপ তৈরি হচ্ছে, একটু অপেক্ষা করো...');
+  try{
+    const parts=['{"app":"ishar-diary","v":1,"entries":['];
+    for(let i=0;i<entries.length;i++){const e=entries[i],fs=[];
+      for(const f of(e.files||[]))fs.push({type:f.type,name:f.name||'',b64:await b64of(f)});
+      parts.push((i?',':'')+JSON.stringify({id:e.id,d:e.d,m:e.m,y:e.y,title:e.title,text:e.text,mood:e.mood||'',fav:!!e.fav,files:fs}))}
+    parts.push(']}');const t=new Date();
+    const ok=await saveFile(`ishar-diary-${t.getFullYear()}-${t.getMonth()+1}-${t.getDate()}.json`,new Blob(parts,{type:'application/json'}));
+    bm(ok?'ব্যাকআপ হয়েছে ✅ ফাইলটা Drive/iCloud-এ রেখে দাও।':'ব্যাকআপ বাতিল হয়েছে।');
+  }catch(e){bm('ব্যাকআপ নেওয়া গেল না। আবার চেষ্টা করো।')}
+};
+$('rs').onclick=()=>$('rf').click();
+$('rf').onchange=async()=>{
+  const f=$('rf').files[0];if(!f)return;bm('রিস্টোর হচ্ছে...');
+  try{
+    const data=JSON.parse(await f.text());
+    if(!data.entries||!Array.isArray(data.entries))throw 0;
+    const have=new Set(entries.map(x=>x.id));let n=0;
+    for(const e of data.entries){if(have.has(e.id))continue;
+      const ne={id:e.id,d:e.d,m:e.m,y:e.y,title:e.title,text:e.text,mood:e.mood||'',fav:!!e.fav,
+        files:(e.files||[]).map(x=>{const b=blobOf(x.b64,x.type);return x.name?new File([b],x.name,{type:x.type}):b})};
+      await dbPut(ne);entries.push(ne);n++}
+    bm(`${bn(n)}টা পাতা ফিরে এসেছে ✅`);render();
+  }catch(e){bm('এই ফাইলটা পড়া গেল না। ডায়েরির ব্যাকআপ ফাইল দাও।')}
+  $('rf').value='';
+};
+async function lockStorage(){
+  try{const s=navigator.storage;if(!s)return;let ok=s.persisted?await s.persisted():false;if(!ok&&s.persist)ok=await s.persist();
+    let u='';if(s.estimate){const e=await s.estimate();u=` · জায়গা নিয়েছে: ${bn((e.usage/1048576).toFixed(1))} MB`}
+    $('pst').textContent=(ok?'🔒 স্টোরেজ সুরক্ষিত':'ℹ️ স্টোরেজ লক হয়নি, নিয়মিত ব্যাকআপ নাও')+u}catch(e){}
+}
+
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+(async()=>{db=await openDB();entries=await dbAll();render();lockStorage()})();
+</script>
+</body>
+</html>
